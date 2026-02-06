@@ -1,0 +1,70 @@
+[package]
+name = "sentinelfs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[workspace]
+members = [
+  ".",
+  "crates/sfs-common",
+  "crates/sfs-cas",
+  "crates/sfs-meta",
+  "crates/sfs-policy",
+  "crates/sfs-audit",
+  "crates/sfs-snapshot",
+  "crates/sfs-gc",
+  "crates/sfs-fuse",
+  "crates/sfs-daemon",
+  "crates/sfs-cli",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+version = "0.1.0"
+
+[workspace.dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bincode = "1.3"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "json", "env-filter"] }
+rocksdb = { version = "0.22", default-features = false, features = ["snappy", "lz4", "zlib", "bzip2", "multi-threaded-cf"] }
+sled = "0.34"
+blake3 = "1"
+crc32fast = "1"
+ed25519-dalek = { version = "2", features = ["rand_core", "pkcs8"] }
+rand = "0.8"
+hex = "0.4"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+fuser = { version = "0.15", default-features = false, features = ["abi-7-31"] }
+clap = { version = "4", features = ["derive"] }
+parking_lot = "0.12"
+walkdir = "2"
+tempfile = "3"
+proptest = "1"
+libc = "0.2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+sfs-common = { path = "crates/sfs-common" }
+sfs-cas = { path = "crates/sfs-cas" }
+sfs-meta = { path = "crates/sfs-meta", default-features = false, features = ["sled_backend"] }
+sfs-policy = { path = "crates/sfs-policy" }
+sfs-audit = { path = "crates/sfs-audit" }
+sfs-snapshot = { path = "crates/sfs-snapshot" }
+sfs-gc = { path = "crates/sfs-gc" }
+serde_json.workspace = true
+tempfile.workspace = true
+proptest.workspace = true
+bincode.workspace = true
+chrono.workspace = true
+rand.workspace = true
+libc.workspace = true

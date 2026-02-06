@@ -1,0 +1,15 @@
+[package]
+name = "sfs-gc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+sfs-cas = { path = "../sfs-cas" }
+sfs-meta = { path = "../sfs-meta", default-features = false, features = ["sled_backend"] }
+sfs-snapshot = { path = "../sfs-snapshot" }
+sfs-audit = { path = "../sfs-audit" }
+walkdir.workspace = true
+serde.workspace = true
+bincode.workspace = true

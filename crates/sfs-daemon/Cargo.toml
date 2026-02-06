@@ -1,0 +1,24 @@
+[package]
+name = "sfs-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+sfs-cas = { path = "../sfs-cas" }
+sfs-meta = { path = "../sfs-meta", default-features = false, features = ["sled_backend"] }
+sfs-policy = { path = "../sfs-policy" }
+sfs-audit = { path = "../sfs-audit" }
+sfs-snapshot = { path = "../sfs-snapshot" }
+sfs-gc = { path = "../sfs-gc" }
+sfs-fuse = { path = "../sfs-fuse" }
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+parking_lot.workspace = true
+fuser.workspace = true
+libc.workspace = true

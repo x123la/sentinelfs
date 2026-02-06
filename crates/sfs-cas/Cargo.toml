@@ -1,0 +1,17 @@
+[package]
+name = "sfs-cas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+serde.workspace = true
+bincode.workspace = true
+crc32fast.workspace = true
+blake3.workspace = true
+hex.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

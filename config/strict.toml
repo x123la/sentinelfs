@@ -1,0 +1,8 @@
+strict_mode = true
+policy_default_permissive = false
+verify_on_read = true
+audit_checkpoint_every = 100
+cas_chunk_size = 1048576
+spill_threshold_bytes = 4194304
+gc_grace_secs = 604800
+fail_if_dirty_writers = true

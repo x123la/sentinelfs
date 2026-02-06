@@ -1,0 +1,20 @@
+[package]
+name = "sfs-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+sfs-cas = { path = "../sfs-cas" }
+sfs-meta = { path = "../sfs-meta", default-features = false, features = ["sled_backend"] }
+sfs-policy = { path = "../sfs-policy" }
+sfs-audit = { path = "../sfs-audit" }
+sfs-snapshot = { path = "../sfs-snapshot" }
+sfs-gc = { path = "../sfs-gc" }
+clap.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+bincode.workspace = true
+walkdir.workspace = true

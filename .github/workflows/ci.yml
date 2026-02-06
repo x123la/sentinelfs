@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-sled:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test (sled backend)
+        run: cargo test --workspace --exclude sfs-meta
+      - name: Test sfs-meta parity (sled)
+        run: cargo test -p sfs-meta --no-default-features --features sled_backend
+
+  test-rocksdb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install RocksDB build deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang llvm-dev libclang-dev cmake pkg-config libssl-dev zlib1g-dev
+      - name: Test sfs-meta parity (rocksdb)
+        run: cargo test -p sfs-meta --no-default-features --features rocksdb_backend

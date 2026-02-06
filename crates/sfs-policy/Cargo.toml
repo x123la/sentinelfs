@@ -1,0 +1,13 @@
+[package]
+name = "sfs-policy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

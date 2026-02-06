@@ -1,0 +1,19 @@
+[package]
+name = "sfs-fuse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sfs-common = { path = "../sfs-common" }
+sfs-cas = { path = "../sfs-cas" }
+sfs-meta = { path = "../sfs-meta", default-features = false, features = ["sled_backend"] }
+sfs-policy = { path = "../sfs-policy" }
+sfs-audit = { path = "../sfs-audit" }
+serde.workspace = true
+fuser.workspace = true
+libc.workspace = true
+parking_lot.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+bincode.workspace = true
